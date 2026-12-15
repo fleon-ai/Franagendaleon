@@ -5,6 +5,11 @@ public class Main {
         Scanner sc = new Scanner(System.in);
 
         boolean arturo = true;
+        int[] ids = new int[100];
+        String[] noms = new String[100];
+        int contaornom = 0;
+        int contaorid = 0;
+        int numid = 1;
 
         while (arturo) {
             System.out.println("Benvinguts a l'ordre del dia, trieu una opció:");
@@ -16,13 +21,54 @@ public class Main {
             System.out.println(" ");
             System.out.println("Escogeix una opció");
 
-            String opcion = sc.nextLine();
+            String opcion = sc.next();
 
             if (opcion.equals("1")) {
-                System.out.println("Has escollit l’opció que permet crear un contacte");
+                System.out.println("Quin es el nom del nou contacte?");
+                String nom = sc.next();
+                noms[contaornom] = nom;
+                ids[contaorid] = numid;
+                System.out.println("S'ha creat el contacte " + nom + " amb ID " + numid);
+                numid++;
+                contaornom++;
+                contaorid++;
             }
             else if (opcion.equals("2")) {
-                System.out.println("Has escollit l’opció que permet cercar un contacte existent");
+                System.out.println("Com vols veure els contactes?");
+                System.out.println("A. Tots els contactes de cop");
+                System.out.println("B. Escogir un contacte per ID");
+                String aob = sc.next();
+
+                if (aob.equals("a")) {
+                    for (int i = 0; i < ids.length; i++) {
+                        if (ids[i] != 0) {
+                            System.out.println("ID " + ids[i] + " - " + noms[i]);
+                        }
+
+                    }
+                }
+                else if (aob.equals("A")) {
+                    for (int i = 0; i < ids.length; i++) {
+                        if (ids[i] != 0) {
+                            System.out.println("ID " + ids[i] + " - " + noms[i]);
+                        }
+
+                    }
+                }
+                else if (aob.equals("b")) {
+                    System.out.println("Escriu la ID de l'usuari que vulguis cercar:");
+                    int buscacionID = Integer.parseInt(sc.next());
+                    boolean trobat = false;
+                    for (int i = 0; i < ids.length; i++) {
+                        if (ids[i] == buscacionID) {
+                            System.out.println("ID " + ids[i] + " - " + noms[i]);
+                            trobat = true;
+                            break;
+                        }
+                    }
+
+                }
+
             }
             else if (opcion.equals("3")) {
                 System.out.println("Has escollit l’opció que permet actualitzar un contacte existent");
